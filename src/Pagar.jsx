@@ -78,7 +78,7 @@ export default function Pagar() {
 
   return (
     <div className="pagar-page">
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body { -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; background: #F8F8F8; }
         .pagar-page {
@@ -139,7 +139,7 @@ export default function Pagar() {
 
         .p-help { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; padding-top: 0.5rem; }
         .p-help p { font-size: 0.9375rem; color: var(--iron); }
-      `}</style>
+      ` }} />
 
       <header className="p-header">
         <span className="p-logo" onClick={() => navigate('/')}>pagelab</span>
@@ -235,7 +235,7 @@ export default function Pagar() {
             <label className="p-check">
               <input type="checkbox" name="acepto" value="sí" onChange={() => clearError('acepto')} />
               <span>
-                Acepto los <a href="#/terminos" target="_blank" rel="noopener noreferrer">Términos y Condiciones</a>
+                Acepto los <a href="/terminos" target="_blank" rel="noopener noreferrer">Términos y Condiciones</a>
               </span>
             </label>
             {errors.acepto && <span className="p-error">{errors.acepto}</span>}

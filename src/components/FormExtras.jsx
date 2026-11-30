@@ -1,10 +1,13 @@
 import { attributionFields } from '../lib/attribution';
 import { getPlan } from '../config';
+import { useHydrated } from '../lib/client';
 import './components.css';
 
 // Honeypot + origen de campaña. Va dentro de todos los formularios.
+// El origen se lee del navegador, así que se agrega recién al cargar (el HTML
+// prerenderizado no lo conoce).
 export function FormExtras() {
-  const fields = attributionFields();
+  const fields = useHydrated() ? attributionFields() : {};
   return (
     <>
       <input type="hidden" name="_captcha" value="false" />

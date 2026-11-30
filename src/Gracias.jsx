@@ -13,7 +13,7 @@ const readJSON = (key, fallback) => {
 };
 
 // Mercado Pago agrega los parámetros a la URL de retorno. Según cómo esté
-// configurada, pueden quedar antes del # o dentro del hash: leemos ambos.
+// configurada, pueden quedar en la URL o en la ruta del router: leemos ambos.
 function mercadoPagoParams(routerSearch) {
   const params = new URLSearchParams(window.location.search);
   new URLSearchParams(routerSearch).forEach((v, k) => params.set(k, v));
@@ -47,7 +47,7 @@ export default function Gracias() {
 
   return (
     <div style={{ fontFamily: 'Geist, -apple-system, BlinkMacSystemFont, sans-serif', color: '#121212', minHeight: '100vh', background: '#F8F8F8' }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body { -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; }
 
@@ -86,7 +86,7 @@ export default function Gracias() {
         .g-next { display: flex; flex-direction: column; align-items: center; gap: 0.625rem; width: 100%; }
         .g-next-note { font-size: 0.8125rem; color: #848484; }
         .g-link { background: none; border: none; font-family: inherit; font-size: 0.875rem; color: #848484; text-decoration: underline; cursor: pointer; }
-      `}</style>
+      ` }} />
 
       <header className="g-header">
         <span className="g-logo" onClick={() => navigate('/')}>pagelab</span>

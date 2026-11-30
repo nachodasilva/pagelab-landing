@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 
-// Título y meta description por ruta (la app es una SPA con HashRouter).
+// Título y meta description al navegar dentro de la app. El HTML de cada
+// página pública ya viene con su head completo (ver src/seo.js).
 export function usePageMeta(title, description) {
   useEffect(() => {
     document.title = title;

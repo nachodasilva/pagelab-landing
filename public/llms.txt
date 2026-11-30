@@ -1,0 +1,18 @@
+# Pagelab
+
+> Pagelab es un servicio de Nitro Group SpA (Providencia, Santiago, Chile) que hace páginas
+web para pymes y profesionales independientes: landing en 72 horas por $199.990 IVA incluido
+y sitio web de hasta 5 páginas en 5 días hábiles por $399.990 IVA incluido, con textos,
+dominio .cl el primer año, hosting, SSL y Google Maps incluidos. Garantía de devolución del
+100% si no se entrega a tiempo.
+
+## Servicios
+
+- [Landing page en 72 horas](https://pagelab.cl/landing-page): una página de hasta 6 secciones, 1 ronda de cambios.
+- [Sitio web en 5 días hábiles](https://pagelab.cl/sitio-web): hasta 5 páginas, 2 rondas de cambios.
+- [Portafolio online](https://pagelab.cl/portafolio): para profesionales independientes.
+
+## Información
+
+- [Términos y condiciones](https://pagelab.cl/terminos)
+- Contacto: WhatsApp +56 9 5846 5519

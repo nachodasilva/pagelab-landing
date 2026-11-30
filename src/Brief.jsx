@@ -90,11 +90,11 @@ export default function Brief() {
     setColores(next);
   };
 
-  const nextUrl = `${window.location.origin}/#/brief-recibido`;
+  const nextUrl = `${window.location.origin}/brief-recibido`;
 
   return (
     <div style={{ fontFamily: 'Geist, -apple-system, BlinkMacSystemFont, sans-serif', color: '#121212', minHeight: '100vh', background: '#F8F8F8' }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         :root {
           --noir: #121212; --charcoal: #2B2B2B; --iron: #565656;
@@ -179,7 +179,7 @@ export default function Brief() {
         .section-err { font-size: 0.8125rem; color: var(--red); margin-top: 0.5rem; }
         .socials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
         @media (max-width: 480px) { .socials-grid { grid-template-columns: 1fr; } }
-      `}</style>
+      ` }} />
 
       {/* Header */}
       <header className="brief-header">

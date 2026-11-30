@@ -12,6 +12,14 @@ export const RAZON_SOCIAL = 'Nitro Group SpA';
 export const RUT_EMPRESA = '77.476.895-5';
 export const COMUNA = 'Providencia, Santiago';
 
+// Perfiles públicos de Pagelab (van en "sameAs" del JSON-LD). Agrega aquí las
+// URLs completas, una por línea, por ejemplo:
+//   'https://www.instagram.com/pagelab.cl',
+//   'https://www.linkedin.com/company/pagelab',
+//   'https://maps.google.com/?cid=...',  (Perfil de Empresa en Google)
+export const PERFILES_SOCIALES = [
+];
+
 // ── Formularios (FormSubmit) ────────────────────────────────────────────────
 // Alias aleatorio de FormSubmit: no expone el email personal en el código.
 export const FORMSUBMIT_ENDPOINT = '8a1e6524a53cc215057870849ee91905';

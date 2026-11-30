@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { WHATSAPP_NUMBER, getPlan, formatCLP } from '../config';
 import { getRefTag } from './attribution';
 import { track } from './track';
@@ -21,7 +22,7 @@ const mensajeCheckout = (plan) =>
   `Hola, tengo dudas antes de pagar el plan ${plan.nombre}. ¿Me ayudan?`;
 
 // Orden: mensaje explícito > mensaje del origen > mensaje del plan > general.
-export function buildWhatsAppLink(origen, plan, mensaje) {
+export function buildWhatsAppLink(origen, plan, mensaje, { conRef = true } = {}) {
   const p = getPlan(plan);
   let text = mensaje
     || (origen === 'checkout' && p && mensajeCheckout(p))
@@ -29,9 +30,17 @@ export function buildWhatsAppLink(origen, plan, mensaje) {
     || MENSAJES[origen]
     || (p && mensajePlan(p))
     || MENSAJE_GENERAL;
-  const ref = getRefTag();
+  const ref = conRef ? getRefTag() : null;
   if (ref) text += ` (ref: ${ref})`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
+
+// Link para usar en el render: parte sin la ref de campaña (igual que el HTML
+// prerenderizado) y la agrega apenas la página carga en el navegador.
+export function useWhatsAppLink(origen, plan, mensaje) {
+  const [href, setHref] = useState(() => buildWhatsAppLink(origen, plan, mensaje, { conRef: false }));
+  useEffect(() => { setHref(buildWhatsAppLink(origen, plan, mensaje)); }, [origen, plan, mensaje]);
+  return href;
 }
 
 export const trackWhatsApp = (origen, plan) => track('contact_whatsapp', { origen, plan });

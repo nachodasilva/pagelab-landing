@@ -2,11 +2,11 @@
 // Regla: si un valor es null, '' o una lista vacía, el elemento que lo usa
 // no se muestra. Solo datos reales: nada de ejemplos en producción.
 
-import imgKivo from '../assets/Kivo.webp';
-import imgFloresta from '../assets/Floresta la ermita.webp';
-import imgAcerca from '../assets/Acerca Consultores.webp';
-import imgConecta from '../assets/Conecta Franquicias.webp';
-import imgContigo from '../assets/Contigo Pan y Cebolla.webp';
+import imgKivo from '../assets/kivo.webp';
+import imgFloresta from '../assets/floresta-la-ermita.webp';
+import imgAcerca from '../assets/acerca-consultores.webp';
+import imgConecta from '../assets/conecta-franquicias.webp';
+import imgContigo from '../assets/contigo-pan-y-cebolla.webp';
 // Imagen del hero: reemplaza este archivo (o cambia la ruta) por la imagen final.
 import imgHero from '../assets/hero-celular.webp'; // recorte optimizado de hero.png
 

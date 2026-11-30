@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { motion, useScroll, useSpring, useTransform, useMotionValueEvent, useReducedMotion } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useScroll, useSpring, useTransform, useMotionValueEvent } from 'motion/react';
+import { useIsoLayoutEffect, useReducedMotionSafe } from '../lib/client';
 import './MetodoLista.css';
 
 // Diagrama de flujo en dos carriles: lo que haces tú (arriba) y lo que hacemos
@@ -79,14 +80,14 @@ function Conector({ d, progreso, dashed }) {
 }
 
 export default function MetodoLista() {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const trackRef = useRef(null);
   const cardRefs = useRef([]);
   const [geo, setGeo] = useState(null);
   const [activos, setActivos] = useState(reduce ? PASOS.length : 1);
 
   // Mide las tarjetas (offsetLeft/Top ignoran los transforms de la animación)
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const track = trackRef.current;
     if (!track) return;
     const medir = () => {
@@ -115,7 +116,11 @@ export default function MetodoLista() {
   const cLoop = useTransform(n, (v) => Math.min(Math.max((v - 3) * 1.6, 0), 1));
   const progresos = [c0, c1, c2, c3];
 
+  // Con "reducir movimiento" se muestra todo encendido, sin animar
+  useEffect(() => { if (reduce) setActivos(PASOS.length); }, [reduce]);
+
   useMotionValueEvent(n, 'change', (v) => {
+    if (reduce) return;
     const k = Math.min(PASOS.length, 1 + Math.floor(v + 0.04));
     setActivos((prev) => (prev === k ? prev : k));
   });

@@ -34,7 +34,7 @@ export default function Terminos() {
 
   return (
     <div className="t-page">
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body { -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; background: #FFFFFF; }
         .t-page { font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif; color: #121212; min-height: 100vh; background: #FFFFFF; }
@@ -64,7 +64,7 @@ export default function Terminos() {
         .t-table th, .t-table td { text-align: left; padding: 0.625rem 0.75rem; border-bottom: 1px solid #ECECEC; vertical-align: top; }
         .t-table th { background: #F8F8F8; font-weight: 600; color: #121212; }
         .t-table tr:last-child td { border-bottom: none; }
-      `}</style>
+      ` }} />
 
       <header className="t-header">
         <span className="t-logo" onClick={() => navigate('/')}>pagelab</span>

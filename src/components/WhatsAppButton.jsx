@@ -1,4 +1,4 @@
-import { buildWhatsAppLink, trackWhatsApp } from '../lib/whatsapp';
+import { useWhatsAppLink, trackWhatsApp } from '../lib/whatsapp';
 import './components.css';
 
 export const WhatsAppIcon = ({ size = 18 }) => (
@@ -14,10 +14,11 @@ export default function WhatsAppButton({
 }) {
   const classes = ['wa-btn', `wa-btn--${variant}`, compact && 'wa-btn--compact', block && 'wa-btn--block', className]
     .filter(Boolean).join(' ');
+  const href = useWhatsAppLink(origen, plan, mensaje);
   return (
     <a
       className={classes}
-      href={buildWhatsAppLink(origen, plan, mensaje)}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackWhatsApp(origen, plan)}

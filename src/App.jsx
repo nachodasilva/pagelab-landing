@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { motion, useReducedMotion } from 'motion/react';
-import heroImg from './assets/hero.jpg';
+import { useNavigate, Link } from 'react-router-dom';
+import { motion } from 'motion/react';
+import heroImg from './assets/hero.webp';
 import {
   PLANES, FORMSUBMIT_AJAX_URL, CUOTAS_SIN_INTERES, RAZON_SOCIAL, RUT_EMPRESA, COMUNA,
   DOMINIO_RENOVACION_APROX, PRECIO_CAMBIOS, PRECIO_LANDING, formatCLP, textoCuotas,
@@ -9,11 +9,13 @@ import {
 import { landing } from './content/landing';
 import { VARIANTS } from './variants';
 import { track, trackViewPricingOnce } from './lib/track';
-import { buildWhatsAppLink, trackWhatsApp } from './lib/whatsapp';
+import { useWhatsAppLink, trackWhatsApp } from './lib/whatsapp';
+import { useReducedMotionSafe } from './lib/client';
 import { usePageMeta } from './lib/meta';
 import WhatsAppButton, { WhatsAppIcon } from './components/WhatsAppButton';
 import { FormExtras, IconEscudo } from './components/FormExtras';
 import MetodoLista from './components/MetodoLista';
+import { FAQS } from './content/faqs';
 
 const LEAD_PLAN = { [PLANES.landing.nombre]: 'landing', [PLANES.sitio.nombre]: 'sitio' };
 
@@ -85,17 +87,6 @@ const GARANTIAS = [
   { Icon: IconKey, t: 'Es tuya.', d: 'Dominio a tu nombre, cero mensualidades y te entregamos los archivos si un día te quieres ir.' },
 ];
 
-const FAQS = [
-  { q: '¿Cómo sé que no van a desaparecer con mi plata?', a: `Pagelab es un servicio de ${RAZON_SOCIAL}${RUT_EMPRESA ? ` (RUT ${RUT_EMPRESA})` : ''}, agencia de marketing digital en ${COMUNA.split(',')[0]}. Pagas por Mercado Pago, emitimos boleta o factura y, si no te mostramos tu web terminada en la fecha comprometida, te devolvemos el 100%.` },
-  { q: 'No tengo textos ni fotos, ¿igual se puede?', a: 'Sí, para eso existe el brief. Respondes preguntas simples en 10 minutos (por escrito, por WhatsApp o en una llamada de 15 minutos) y nosotros escribimos todos los textos. Si no tienes fotos, usamos imágenes profesionales acordes a tu rubro.' },
-  { q: '¿Desde cuándo corren las 72 horas y cuándo queda publicada?', a: `La landing se entrega terminada en 72 horas corridas (fines de semana incluidos) desde que completas el brief; al terminarlo te confirmamos día y hora. El Sitio Pyme, en ${PLANES.sitio.plazo}. Ese día te mandamos tu web en un link para revisarla, y la publicamos apenas la apruebas.` },
-  { q: '¿Y si no me gusta el diseño?', a: 'Tienes cambios incluidos (1 ronda en la landing, 2 en el sitio). Si al verla terminada no te convence, la rediseñamos desde cero una vez; si tampoco te gusta, te devolvemos el 100%. Solo tienes que pedirlo dentro de los 5 días corridos desde que recibes el link.' },
-  { q: '¿Hay mensualidades o costos después?', a: `No. El hosting y el certificado SSL no tienen costo mensual. Inscribimos tu dominio .cl a tu nombre y pagamos el primer año; desde el segundo año lo renuevas directo con NIC Chile (aprox. ${formatCLP(DOMINIO_RENOVACION_APROX)} al año). Si ya tienes dominio, lo conectamos sin costo.` },
-  { q: '¿Qué pasa si después quiero cambiar algo?', a: `Durante los 30 días siguientes a la publicación hacemos cambios menores sin costo: textos, fotos o datos de contacto. Después, cada ronda de cambios cuesta ${formatCLP(PRECIO_CAMBIOS)}, o puedes optar por una mantención mensual por el mismo valor.` },
-  { q: '¿La web me va a traer clientes?', a: 'La web te hace visible y creíble. Para traer más clientes te dejamos listo Google Maps y la publicidad; si quieres, lanzamos tu primera campaña.' },
-  { q: '¿La página queda a mi nombre?', a: 'Sí. El dominio se inscribe a tu nombre y, una vez pagado, el sitio es tuyo. Si algún día quieres llevarlo a otro proveedor, te entregamos los archivos sin costo.' },
-  { q: '¿Puedo pagar en cuotas?', a: `Sí. Con tarjeta de crédito, hasta ${CUOTAS_SIN_INTERES} cuotas sin interés. También con débito o saldo de Mercado Pago.` },
-];
 
 export default function PagelabLanding({ variant = 'home' }) {
   const navigate = useNavigate();
@@ -105,12 +96,19 @@ export default function PagelabLanding({ variant = 'home' }) {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [pastHero, setPastHero] = useState(false);
   const heroRef = useRef(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionSafe();
+  const waFlotante = useWhatsAppLink('flotante');
+  const waFooter = useWhatsAppLink('footer', null, v.waMensaje);
   const pricingRef = useRef(null);
 
   const h1 = v.h1 ?? HEADLINES[landing.heroVariante] ?? HEADLINES.A;
 
-  useEffect(() => { window.scrollTo(0, 0); }, [variant]);
+  // Al entrar: si la URL trae una sección (/#precios) se va a ella; si no, arriba
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+  }, [variant]);
 
   // Barra fija inferior en móvil: aparece al pasar el hero
   useEffect(() => {
@@ -145,6 +143,14 @@ export default function PagelabLanding({ variant = 'home' }) {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  // Enlaces a secciones (/#precios): los buscadores siguen el href y, en la
+  // página, se hace scroll suave sin recargar.
+  const irASeccion = (id) => (e) => {
+    if (!document.getElementById(id)) return;
+    e.preventDefault();
+    scrollToSection(id);
+  };
+
   const toggleFaq = (i) => setOpenFaq(openFaq === i ? null : i);
 
   // "Reservar mi cupo": va al checkout corto (/pagar) y de ahí a Mercado Pago
@@ -170,7 +176,7 @@ export default function PagelabLanding({ variant = 'home' }) {
 
   return (
     <div className="landing-page">
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
@@ -347,7 +353,7 @@ export default function PagelabLanding({ variant = 'home' }) {
         .project-live { display: inline-block; margin-top: 0.625rem; font-size: 0.8125rem; font-weight: 600; color: var(--noir); text-decoration: underline; text-underline-offset: 3px; }
         .project-live:hover { color: var(--iron); }
         .project-category { font-size: 0.6875rem; color: var(--fog); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.3rem; font-weight: 600; }
-        .project-info h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.375rem; color: var(--noir); }
+        .project-info h3, .project-info .project-title { font-size: 1rem; font-weight: 600; margin-bottom: 0.375rem; color: var(--noir); }
         .project-description { font-size: 0.875rem; line-height: 1.6; color: var(--iron); }
 
         /* ── Pricing ── */
@@ -455,7 +461,8 @@ export default function PagelabLanding({ variant = 'home' }) {
         .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
         .footer-copy { font-size: 0.8125rem; color: var(--fog); }
         .footer-legal { display: flex; gap: 1.5rem; }
-        .footer-legal span { font-size: 0.75rem; color: var(--fog); }
+        .footer-legal span, .footer-legal a { font-size: 0.75rem; color: var(--fog); text-decoration: none; }
+        .footer-legal a:hover { color: var(--silver); }
 
         /* ── Animations ── */
         @media (prefers-reduced-motion: no-preference) {
@@ -527,7 +534,7 @@ export default function PagelabLanding({ variant = 'home' }) {
           .mobile-bar .btn { flex: 1; padding: 0.75rem 1rem; }
           .whatsapp-btn.hidden-mobile { opacity: 0; pointer-events: none; transform: scale(0.8); }
         }
-      `}</style>
+      ` }} />
 
       {/* ── Header ── */}
       <header className="header">
@@ -536,9 +543,9 @@ export default function PagelabLanding({ variant = 'home' }) {
             <div className="logo">Pagelab.</div>
             <div className="header-actions">
               <nav className="nav">
-                <a onClick={() => scrollToSection('proceso')}>Cómo funciona</a>
-                <a onClick={() => scrollToSection('pricing')}>Precios</a>
-                <a onClick={() => scrollToSection('faq')}>Preguntas</a>
+                <a href="/#como-funciona" onClick={irASeccion('como-funciona')}>Cómo funciona</a>
+                <a href="/#precios" onClick={irASeccion('precios')}>Precios</a>
+                <a href="/#preguntas" onClick={irASeccion('preguntas')}>Preguntas</a>
               </nav>
               <WhatsAppButton origen="header" mensaje={v.waMensaje} compact />
             </div>
@@ -610,6 +617,8 @@ export default function PagelabLanding({ variant = 'home' }) {
                 <motion.img
                   src={landing.heroImagen}
                   alt={landing.heroImagenAlt || ''}
+                  width="688"
+                  height="1536"
                   fetchpriority="high"
                   animate={reduceMotion ? undefined : { y: [0, -10, 0] }}
                   transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
@@ -691,7 +700,7 @@ export default function PagelabLanding({ variant = 'home' }) {
       </section>
 
       {/* ── 4. Cómo funciona: Método LISTA ── */}
-      <section className="section section-alt" id="proceso">
+      <section className="section section-alt" id="como-funciona">
         <div className="container">
           <div className="section-header">
             <div className="section-eyebrow">Cómo funciona</div>
@@ -734,24 +743,30 @@ export default function PagelabLanding({ variant = 'home' }) {
               </div>
               <div className="portfolio-wrapper">
                 <div className="portfolio-slider">
-                  {[...portafolio, ...portafolio].map((p, i) => (
-                    <div key={i} className="portfolio-card" aria-hidden={i >= portafolio.length}>
+                  {/* Lista duplicada para el loop infinito: las copias quedan ocultas para
+                      lectores de pantalla y buscadores (sin h3 ni alt repetidos) */}
+                  {[...portafolio, ...portafolio].map((p, i) => {
+                    const copia = i >= portafolio.length;
+                    const Titulo = copia ? 'div' : 'h3';
+                    return (
+                    <div key={i} className="portfolio-card" aria-hidden={copia || undefined}>
                       <div className="portfolio-screenshot">
                         {p.imagen
-                          ? <img src={p.imagen} alt={p.nombre} />
+                          ? <img src={p.imagen} alt={copia ? '' : `Sitio web de ${p.nombre}, ${p.rubro.toLowerCase()}, hecho por Pagelab`} loading="lazy" />
                           : <div className="portfolio-placeholder">{p.nombre}</div>}
                         {p.etiqueta && <span className="plan-badge soft portfolio-tag">{p.etiqueta}</span>}
                       </div>
                       <div className="portfolio-card-content">
                         <div className="project-category">{p.rubro}</div>
                         <div className="project-info">
-                          <h3>{p.nombre}</h3>
+                          <Titulo className="project-title">{p.nombre}</Titulo>
                           <p className="project-description">{p.descripcion}</p>
-                          {p.url && <a className="project-live" href={p.url} target="_blank" rel="noopener noreferrer">Ver sitio en vivo ↗</a>}
+                          {p.url && <a className="project-live" href={p.url} target="_blank" rel="noopener noreferrer" tabIndex={copia ? -1 : undefined}>Ver sitio en vivo ↗</a>}
                         </div>
                       </div>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </>
@@ -785,7 +800,7 @@ export default function PagelabLanding({ variant = 'home' }) {
       )}
 
       {/* ── 7. Precios ── */}
-      <section className="section pricing-section" id="pricing" ref={pricingRef} data-animate>
+      <section className="section pricing-section" id="precios" ref={pricingRef} data-animate>
         <div className="container">
           <div className="section-header">
             <div className="section-eyebrow">Precios</div>
@@ -826,7 +841,7 @@ export default function PagelabLanding({ variant = 'home' }) {
       </section>
 
       {/* ── 8. Preguntas frecuentes ── */}
-      <section className="section" id="faq" data-animate>
+      <section className="section" id="preguntas" data-animate>
         <div className="container">
           <div className="section-header">
             <div className="section-eyebrow">Preguntas</div>
@@ -850,7 +865,7 @@ export default function PagelabLanding({ variant = 'home' }) {
           <div className="faq-cta">
             <p>¿Otra duda?</p>
             <WhatsAppButton origen="faq" label="Escríbenos por WhatsApp" />
-            <a className="faq-terms" onClick={() => navigate('/terminos')}>Lee nuestros Términos y Condiciones</a>
+            <Link className="faq-terms" to="/terminos">Lee nuestros Términos y Condiciones</Link>
           </div>
         </div>
       </section>
@@ -860,7 +875,7 @@ export default function PagelabLanding({ variant = 'home' }) {
         <div className="container">
           <div className="cta-final-layout">
             <div className="cta-final-image">
-              <img src={heroImg} alt="Página web profesional para pymes, terminada en 72 horas — Pagelab" />
+              <img src={heroImg} alt="Página web profesional para pymes, terminada en 72 horas — Pagelab" loading="lazy" />
             </div>
             <div className="cta-final-content">
               <h2 className="cta-final-headline">El próximo cliente que te pida tu página, mándale un link.</h2>
@@ -958,43 +973,43 @@ export default function PagelabLanding({ variant = 'home' }) {
             <div>
               <div className="footer-nav-title">Servicios</div>
               <ul className="footer-nav">
-                <li><a onClick={() => scrollToSection('pricing')}>Landing Pages</a></li>
-                <li><a onClick={() => scrollToSection('pricing')}>Sitios Web</a></li>
-                {portafolio.length > 0 && <li><a onClick={() => scrollToSection('portfolio')}>Portafolio</a></li>}
-                <li><a onClick={() => scrollToSection('pricing')}>Precios</a></li>
+                <li><Link to="/landing-page">Landing Pages</Link></li>
+                <li><Link to="/sitio-web">Sitios Web</Link></li>
+                <li><Link to="/portafolio">Portafolio</Link></li>
+                <li><a href="/#precios" onClick={irASeccion('precios')}>Precios</a></li>
               </ul>
             </div>
             <div>
               <div className="footer-nav-title">Información</div>
               <ul className="footer-nav">
-                <li><a onClick={() => scrollToSection('proceso')}>Cómo funciona</a></li>
-                <li><a onClick={() => scrollToSection('faq')}>Preguntas frecuentes</a></li>
-                <li><a onClick={() => scrollToSection('contacto')}>Contacto</a></li>
-                <li><a onClick={() => navigate('/terminos')}>Términos y Condiciones</a></li>
-                <li><a href={buildWhatsAppLink('footer', null, v.waMensaje)} onClick={() => trackWhatsApp('footer')} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+                <li><a href="/#como-funciona" onClick={irASeccion('como-funciona')}>Cómo funciona</a></li>
+                <li><a href="/#preguntas" onClick={irASeccion('preguntas')}>Preguntas frecuentes</a></li>
+                <li><a href="/#contacto" onClick={irASeccion('contacto')}>Contacto</a></li>
+                <li><Link to="/terminos">Términos y Condiciones</Link></li>
+                <li><a href={waFooter} onClick={() => trackWhatsApp('footer')} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
               </ul>
             </div>
           </div>
           <div className="footer-bottom">
             <div className="footer-copy">© 2026 Pagelab · Páginas web profesionales en Chile · Landing en {PLANES.landing.plazo} · Sitio web en {PLANES.sitio.plazo}</div>
             <div className="footer-legal">
-              <span>Diseño web Santiago</span>
-              <span>Landing pages Chile</span>
-              <span>Sitios web económicos</span>
+              <Link to="/sitio-web">Diseño web Santiago</Link>
+              <Link to="/landing-page">Landing pages Chile</Link>
+              <Link to="/sitio-web">Sitios web económicos</Link>
             </div>
           </div>
         </div>
       </footer>
 
       {/* ── WhatsApp flotante (en móvil se reemplaza por la barra al pasar el hero) ── */}
-      <a href={buildWhatsAppLink('flotante')} onClick={() => trackWhatsApp('flotante')} target="_blank" rel="noopener noreferrer" className={`whatsapp-btn${pastHero ? ' hidden-mobile' : ''}`} aria-label="Contactar por WhatsApp">
+      <a href={waFlotante} onClick={() => trackWhatsApp('flotante')} target="_blank" rel="noopener noreferrer" className={`whatsapp-btn${pastHero ? ' hidden-mobile' : ''}`} aria-label="Contactar por WhatsApp">
         <WhatsAppIcon size={28} />
       </a>
 
       {/* ── Barra fija inferior (móvil) ── */}
       <div className={`mobile-bar${pastHero ? ' visible' : ''}`} aria-hidden={!pastHero}>
         <WhatsAppButton origen="barra_movil" mensaje={v.waMensaje} label="WhatsApp" />
-        <button className="btn btn-secondary" onClick={() => scrollToSection('pricing')}>Ver precios</button>
+        <button className="btn btn-secondary" onClick={() => scrollToSection('precios')}>Ver precios</button>
       </div>
     </div>
   );

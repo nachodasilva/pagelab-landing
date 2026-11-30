@@ -32,7 +32,7 @@ export default function BriefRecibido() {
 
   return (
     <div className="br-page">
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body { -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; background: #F8F8F8; }
         .br-page { font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif; color: #121212; min-height: 100vh; background: #F8F8F8; }
@@ -46,7 +46,7 @@ export default function BriefRecibido() {
         .br-help { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-top: 0.5rem; }
         .br-help p { font-size: 0.9375rem; color: #565656; }
         .br-link { background: none; border: none; font-family: inherit; font-size: 0.875rem; color: #848484; text-decoration: underline; cursor: pointer; }
-      `}</style>
+      ` }} />
 
       <header className="br-header">
         <span className="br-logo" onClick={() => navigate('/')}>pagelab</span>

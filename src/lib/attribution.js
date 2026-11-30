@@ -7,8 +7,8 @@ const read = () => {
   try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
 };
 
-// Con HashRouter los parámetros pueden venir antes del # (Google Ads, 404.html)
-// o dentro del hash (/#/landing-page?utm_source=google). Leemos ambos.
+// Los parámetros vienen en la URL (/landing-page?utm_source=google). También
+// leemos los que vengan dentro de un hash antiguo (/#/landing-page?utm_source=…).
 function paramsFromUrl() {
   const { search, hash } = window.location;
   const hashQuery = hash.includes('?') ? hash.slice(hash.indexOf('?')) : '';
