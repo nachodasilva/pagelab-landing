@@ -18,6 +18,7 @@ export const COMUNA = 'Providencia, Santiago';
 //   'https://www.linkedin.com/company/pagelab',
 //   'https://maps.google.com/?cid=...',  (Perfil de Empresa en Google)
 export const PERFILES_SOCIALES = [
+  'https://www.instagram.com/pagelab_cl',
 ];
 
 // ── Formularios (FormSubmit) ────────────────────────────────────────────────
