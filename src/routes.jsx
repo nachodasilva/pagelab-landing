@@ -24,6 +24,7 @@ export default function AppRoutes() {
         <Route path="/landing-page" element={<App variant="landing-page" />} />
         <Route path="/sitio-web" element={<App variant="sitio-web" />} />
         <Route path="/portafolio" element={<App variant="portafolio" />} />
+        <Route path="/precios" element={<App variant="precios" />} />
         <Route path="/pagar" element={<Pagar />} />
         <Route path="/gracias" element={<Gracias />} />
         <Route path="/brief" element={<Brief />} />

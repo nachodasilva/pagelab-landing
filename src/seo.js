@@ -8,13 +8,13 @@ import {
   PERFILES_SOCIALES, formatCLP,
 } from './config';
 import { VARIANTS } from './variants';
-import { FAQS } from './content/faqs';
+import { FAQS, FAQS_COSTOS } from './content/faqs';
 
 export const SITE_URL = 'https://pagelab.cl';
 const ORG_ID = `${SITE_URL}/#organizacion`;
 
 // Rutas que se prerenderizan (cada una genera su propio HTML)
-export const PRERENDER_ROUTES = ['/', '/landing-page', '/sitio-web', '/portafolio', '/terminos'];
+export const PRERENDER_ROUTES = ['/', '/landing-page', '/sitio-web', '/portafolio', '/precios', '/terminos'];
 
 const TERMINOS = {
   title: 'Términos y Condiciones | Pagelab',
@@ -26,6 +26,7 @@ const PAGES = {
   '/landing-page': { ...VARIANTS['landing-page'], og: 'landing-page' },
   '/sitio-web': { ...VARIANTS['sitio-web'], og: 'sitio-web' },
   '/portafolio': { ...VARIANTS.portafolio, og: 'portafolio' },
+  '/precios': { ...VARIANTS.precios, og: 'home' },
   '/terminos': { ...TERMINOS, og: 'home' },
 };
 
@@ -78,10 +79,10 @@ const servicio = ({ name, serviceType, path, precio, description }) => ({
   },
 });
 
-const faqPage = () => ({
+const faqPage = (lista = FAQS) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: FAQS.map(({ q, a }) => ({
+  mainEntity: lista.map(({ q, a }) => ({
     '@type': 'Question',
     name: q,
     acceptedAnswer: { '@type': 'Answer', text: a },
@@ -91,26 +92,32 @@ const faqPage = () => ({
 export function jsonLdFor(path) {
   const bloques = [organizacion()];
   if (path === '/') bloques.push(faqPage());
+  if (path === '/precios') bloques.push(faqPage(FAQS_COSTOS), servicioLanding(), servicioSitio());
   if (path === '/landing-page') {
-    bloques.push(servicio({
-      name: `${PLANES.landing.nombre} (landing page)`,
-      serviceType: 'Diseño de landing page',
-      path,
-      precio: PRECIO_LANDING,
-      description: `Landing page de hasta 6 secciones terminada en ${PLANES.landing.plazo} desde el brief, con textos, botón de WhatsApp, formulario, Google Maps, dominio .cl el primer año, hosting y SSL.`,
-    }));
+    bloques.push(servicioLanding());
   }
   if (path === '/sitio-web') {
-    bloques.push(servicio({
-      name: `${PLANES.sitio.nombre} (sitio web de hasta 5 páginas)`,
-      serviceType: 'Diseño de sitio web',
-      path,
-      precio: PRECIO_SITIO,
-      description: `Sitio web de hasta 5 páginas terminado en ${PLANES.sitio.plazo} desde el brief, con textos, formulario, Google Maps, dominio .cl el primer año, hosting, SSL y 2 rondas de cambios.`,
-    }));
+    bloques.push(servicioSitio());
   }
   return bloques;
 }
+
+// Servicio de cada plan; url = la landing propia del plan
+const servicioLanding = () => servicio({
+  name: `${PLANES.landing.nombre} (landing page)`,
+  serviceType: 'Diseño de landing page',
+  path: '/landing-page',
+  precio: PRECIO_LANDING,
+  description: `Landing page de hasta 6 secciones terminada en ${PLANES.landing.plazo} desde el brief, con textos, botón de WhatsApp, formulario, Google Maps, dominio .cl el primer año, hosting y SSL.`,
+});
+
+const servicioSitio = () => servicio({
+  name: `${PLANES.sitio.nombre} (sitio web de hasta 5 páginas)`,
+  serviceType: 'Diseño de sitio web',
+  path: '/sitio-web',
+  precio: PRECIO_SITIO,
+  description: `Sitio web de hasta 5 páginas terminado en ${PLANES.sitio.plazo} desde el brief, con textos, formulario, Google Maps, dominio .cl el primer año, hosting, SSL y 2 rondas de cambios.`,
+});
 
 // ── Etiquetas del <head> ────────────────────────────────────────────────────
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

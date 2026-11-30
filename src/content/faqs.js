@@ -16,3 +16,14 @@ export const FAQS = [
   { q: '¿Quién está detrás de Pagelab?', a: `Pagelab es un servicio de ${RAZON_SOCIAL}${RUT_EMPRESA ? ` (RUT ${RUT_EMPRESA})` : ''}, agencia de marketing digital en ${COMUNA.split(',')[0]}. Pagas por Mercado Pago, te emitimos boleta o factura y tu web tiene garantía: si no está terminada en la fecha comprometida, te devolvemos el 100%.` },
   { q: '¿Puedo pagar en cuotas?', a: `Sí. Con tarjeta de crédito, hasta ${CUOTAS_SIN_INTERES} cuotas sin interés. También con débito o saldo de Mercado Pago.` },
 ];
+
+// /precios: preguntas de costos (también van al FAQPage de esa página)
+const porPregunta = (q) => FAQS.find((f) => f.q === q);
+export const FAQS_COSTOS = [
+  { q: '¿El precio incluye IVA?', a: 'Sí. Todos los precios incluyen IVA y te emitimos boleta o factura.' },
+  porPregunta('¿Hay mensualidades o costos después?'),
+  porPregunta('¿Puedo pagar en cuotas?'),
+  { q: '¿Por qué Pagelab cuesta menos que una agencia?', a: 'Porque trabajamos con un proceso fijo: un brief guiado de 10 minutos, estructuras probadas y plazos cortos. No hay reuniones largas ni cotizaciones a medida, y ese ahorro se refleja en el precio.' },
+  { q: '¿Qué no está incluido en el precio?', a: 'Tienda online, agenda de citas, áreas con clave, panel para editar la web por tu cuenta, logo, fotos profesionales, correos con tu dominio y campañas de publicidad. Si necesitas alguna de estas cosas, te la cotizamos aparte.' },
+  porPregunta('¿Qué pasa si después quiero cambiar algo?'),
+].filter(Boolean);

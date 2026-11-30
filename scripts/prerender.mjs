@@ -27,8 +27,17 @@ if (!SEO_BLOCK.test(template) || !template.includes(ROOT_DIV)) {
 const fuente = (await readdir(path.join(dist, 'assets'))).find((f) => /^geist-latin-wght-normal.*\.woff2$/.test(f));
 const preload = fuente ? `\n    <link rel="preload" href="/assets/${fuente}" as="font" type="font/woff2" crossorigin />` : '';
 
-const page = (head, body = '') =>
-  template.replace(SEO_BLOCK, head + preload).replace(ROOT_DIV, `<div id="root">${body}</div>`);
+// El CSS del bundle es chico (~8 KB): va dentro del HTML para que el título se
+// dibuje sin esperar otra descarga (mejora el LCP en celulares)
+const CSS_LINK = /<link rel="stylesheet"[^>]*href="\/assets\/([^"]+\.css)"[^>]*>/;
+const cssFile = template.match(CSS_LINK)?.[1];
+const cssInline = cssFile ? `<style>${await readFile(path.join(dist, 'assets', cssFile), 'utf8')}</style>` : null;
+
+const page = (head, body = '') => {
+  let html = template.replace(SEO_BLOCK, head + preload).replace(ROOT_DIV, `<div id="root">${body}</div>`);
+  if (cssInline) html = html.replace(CSS_LINK, () => cssInline);
+  return html;
+};
 
 const fileFor = (route) => (route === '/' ? 'index.html' : `${route.slice(1)}.html`);
 

@@ -4,18 +4,19 @@ import { motion } from 'motion/react';
 import heroImg from './assets/hero.webp';
 import {
   PLANES, FORMSUBMIT_AJAX_URL, CUOTAS_SIN_INTERES, RAZON_SOCIAL, RUT_EMPRESA, COMUNA,
-  DOMINIO_RENOVACION_APROX, PRECIO_CAMBIOS, PRECIO_LANDING, formatCLP, textoCuotas,
+  DOMINIO_RENOVACION_APROX, PRECIO_CAMBIOS, PRECIO_LANDING, PRECIO_SITIO, formatCLP, textoCuotas,
 } from './config';
 import { landing } from './content/landing';
 import { VARIANTS } from './variants';
 import { track, trackViewPricingOnce } from './lib/track';
 import { useWhatsAppLink, trackWhatsApp } from './lib/whatsapp';
-import { useReducedMotionSafe } from './lib/client';
+import { useReducedMotionSafe, useHydrated } from './lib/client';
 import { usePageMeta } from './lib/meta';
 import WhatsAppButton, { WhatsAppIcon } from './components/WhatsAppButton';
 import { FormExtras, IconEscudo } from './components/FormExtras';
 import Pasos from './components/Pasos';
-import { FAQS } from './content/faqs';
+import { FAQS, FAQS_COSTOS } from './content/faqs';
+import { BLOQUES, MERCADO } from './content/paginas';
 
 const LEAD_PLAN = { [PLANES.landing.nombre]: 'landing', [PLANES.sitio.nombre]: 'sitio' };
 
@@ -102,6 +103,14 @@ export default function PagelabLanding({ variant = 'home' }) {
   const pricingRef = useRef(null);
 
   const h1 = v.h1 ?? HEADLINES[landing.heroVariante] ?? HEADLINES.A;
+  const esPrecios = v.layout === 'precios';
+  const bloques = BLOQUES[variant] ?? [];
+  const faqs = esPrecios ? FAQS_COSTOS : FAQS;
+  // Plan destacado primero (en /sitio-web, Sitio Pyme va a la izquierda)
+  const planes = Object.values(PLANES).sort((a, b) => (b.id === v.featured) - (a.id === v.featured));
+  // Las copias del carrusel (para el loop infinito) se agregan en el navegador:
+  // el HTML queda más liviano y Google no ve el portafolio duplicado
+  const hidratado = useHydrated();
 
   // Al entrar: si la URL trae una sección (/#precios) se va a ella; si no, arriba
   useEffect(() => {
@@ -321,6 +330,19 @@ export default function PagelabLanding({ variant = 'home' }) {
         .problem-close { max-width: 720px; margin: 1.75rem auto 0; background: var(--noir); color: var(--white); border-radius: 12px; padding: 1.75rem 2rem; text-align: center; font-size: clamp(1.125rem, 2vw, 1.375rem); font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; }
 
         /* ── Oferta ── */
+        .market-table { max-width: 1000px; margin: 0 auto; background: var(--white); border: 1px solid #E8E8E8; border-radius: 14px; overflow: hidden; }
+        .market-row { display: grid; grid-template-columns: 1.1fr 0.9fr 1.6fr; gap: 1.25rem; padding: 1.125rem 1.5rem; border-top: 1px solid #EFEFEF; align-items: start; font-size: 0.9375rem; line-height: 1.5; }
+        .market-head { border-top: 0; background: var(--bg-mid); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--fog); }
+        .market-who { font-weight: 700; color: var(--noir); }
+        .market-price { font-weight: 600; color: var(--noir); }
+        .market-note { color: var(--iron); }
+        .market-us { background: #F2F8FF; box-shadow: inset 4px 0 0 var(--accent); }
+        @media (max-width: 768px) {
+          .market-head { display: none; }
+          .market-row { grid-template-columns: 1fr; gap: 0.25rem; padding: 1rem 1.125rem; }
+          .market-row:nth-child(2) { border-top: 0; }
+        }
+        @media (min-width: 769px) { .offer-grid[data-n="2"], .offer-grid[data-n="4"] { grid-template-columns: repeat(2, 1fr); max-width: 820px; } }
         .offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; max-width: 1100px; margin: 0 auto; }
         .offer-item { display: flex; gap: 0.875rem; align-items: flex-start; padding: 1.5rem; background: var(--white); border: 1px solid #E8E8E8; border-radius: 10px; transition: all 0.2s; }
         .offer-item:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
@@ -558,12 +580,14 @@ export default function PagelabLanding({ variant = 'home' }) {
         <div className="container">
           <div className={`hero-layout${landing.heroImagen ? ' hero-layout--img' : ''}`}>
             <div className="hero-content">
-              <div className="hero-hook">¿Te piden tu página y mandas el Instagram?</div>
+              <div className="hero-hook">{esPrecios ? 'Precios 2026 · IVA incluido' : '¿Te piden tu página y mandas el Instagram?'}</div>
 
               <h1 className="hero-headline">{h1}</h1>
 
               <p className="hero-sub">
-                Respondes un brief guiado de 10 minutos. Escribimos los textos, la diseñamos y te la mostramos en un link. Apenas la apruebas, queda publicada con tu dominio y en Google Maps.
+                {esPrecios
+                  ? `Depende de quién la haga: entre $150.000 y más de $4.000.000. En Pagelab, una landing page cuesta ${formatCLP(PRECIO_LANDING)} y un sitio web de hasta 5 páginas ${formatCLP(PRECIO_SITIO)}, con textos, dominio .cl y Google Maps incluidos.`
+                  : 'Respondes un brief guiado de 10 minutos. Escribimos los textos, la diseñamos y te la mostramos en un link. Apenas la apruebas, queda publicada con tu dominio y en Google Maps.'}
               </p>
 
               <ul className="hero-checks">
@@ -660,6 +684,61 @@ export default function PagelabLanding({ variant = 'home' }) {
         </div>
       )}
 
+      {/* ── Bloques propios de cada landing (keyword del grupo de anuncios) ── */}
+      {bloques.map((b, i) => (
+        <section key={b.h2} className={`section${i % 2 ? '' : ' section-alt'}`} data-animate>
+          <div className="container">
+            <div className="section-header">
+              <div className="section-eyebrow">{b.eyebrow}</div>
+              <h2 className="section-headline">{b.h2}</h2>
+              <p className="section-sub">{b.p}</p>
+            </div>
+            <div className="offer-grid" data-n={b.items.length}>
+              {b.items.map(({ t, d }) => (
+                <div key={t} className="offer-item">
+                  <IconTick />
+                  <div>
+                    <h3 className="offer-title">{t}</h3>
+                    <p className="offer-text">{d}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
+
+      {/* ── /precios: cuánto cobra el mercado vs Pagelab ── */}
+      {esPrecios && (
+        <section className="section section-alt" data-animate>
+          <div className="container">
+            <div className="section-header">
+              <div className="section-eyebrow">Comparación</div>
+              <h2 className="section-headline">Cuánto cuesta una página web en Chile según quién la haga</h2>
+              <p className="section-sub">Rangos referenciales del mercado chileno en 2026. El precio final depende del alcance de cada proyecto.</p>
+            </div>
+            <div className="market-table" role="table" aria-label="Precios de páginas web en Chile">
+              <div className="market-row market-head" role="row">
+                <span role="columnheader">Quién la hace</span><span role="columnheader">Precio aproximado</span><span role="columnheader">Qué considerar</span>
+              </div>
+              {MERCADO.map((m) => (
+                <div key={m.quien} className="market-row" role="row">
+                  <span role="cell" className="market-who">{m.quien}</span>
+                  <span role="cell" className="market-price">{m.precio}</span>
+                  <span role="cell" className="market-note">{m.nota}</span>
+                </div>
+              ))}
+              <div className="market-row market-us" role="row">
+                <span role="cell" className="market-who">Pagelab</span>
+                <span role="cell" className="market-price">{formatCLP(PRECIO_LANDING)} o {formatCLP(PRECIO_SITIO)}</span>
+                <span role="cell" className="market-note">Precio cerrado con IVA. Textos, dominio .cl el primer año y Google Maps incluidos, sin mensualidades. Terminada en {PLANES.landing.plazo} o {PLANES.sitio.plazo}.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {!esPrecios && (<>
       {/* ── 2. Problema ── */}
       <section className="section section-alt" data-animate>
         <div className="container">
@@ -680,7 +759,7 @@ export default function PagelabLanding({ variant = 'home' }) {
         <div className="container">
           <div className="section-header">
             <div className="section-eyebrow">Qué recibes</div>
-            <h2 className="section-headline">Todo lo que necesitas para verte profesional y aparecer en Google. Sin mover un dedo.</h2>
+            <h2 className="section-headline">Diseño web para pymes: todo lo que necesitas para verte profesional y aparecer en Google</h2>
           </div>
           <div className="offer-grid">
             {OFERTA.map(({ t, d }) => (
@@ -746,7 +825,7 @@ export default function PagelabLanding({ variant = 'home' }) {
                 <div className="portfolio-slider">
                   {/* Lista duplicada para el loop infinito: las copias quedan ocultas para
                       lectores de pantalla y buscadores (sin h3 ni alt repetidos) */}
-                  {[...portafolio, ...portafolio].map((p, i) => {
+                  {(hidratado ? [...portafolio, ...portafolio] : portafolio).map((p, i) => {
                     const copia = i >= portafolio.length;
                     const Titulo = copia ? 'div' : 'h3';
                     return (
@@ -800,6 +879,8 @@ export default function PagelabLanding({ variant = 'home' }) {
         </section>
       )}
 
+      </>)}
+
       {/* ── 7. Precios ── */}
       <section className="section pricing-section" id="precios" ref={pricingRef} data-animate>
         <div className="container">
@@ -809,7 +890,7 @@ export default function PagelabLanding({ variant = 'home' }) {
           </div>
           {/* 8 filas por tarjeta, en el mismo orden (ver .pricing-card) */}
           <div className="pricing-cards">
-            {Object.values(PLANES).map((p) => (
+            {planes.map((p) => (
               <div key={p.id} className={`pricing-card${v.featured === p.id ? ' featured' : ''}`}>
                 <div className="plan-top">
                   {p.etiqueta && <span className="plan-badge">{p.etiqueta}</span>}
@@ -849,7 +930,7 @@ export default function PagelabLanding({ variant = 'home' }) {
             <h2 className="section-headline">Preguntas frecuentes</h2>
           </div>
           <div className="faq-list">
-            {FAQS.map((faq, i) => (
+            {faqs.map((faq, i) => (
               <div key={i} className="faq-item">
                 <button className="faq-question" onClick={() => toggleFaq(i)}>
                   {faq.q}
@@ -977,7 +1058,7 @@ export default function PagelabLanding({ variant = 'home' }) {
                 <li><Link to="/landing-page">Landing Pages</Link></li>
                 <li><Link to="/sitio-web">Sitios Web</Link></li>
                 <li><Link to="/portafolio">Portafolio</Link></li>
-                <li><a href="/#precios" onClick={irASeccion('precios')}>Precios</a></li>
+                <li><Link to="/precios">Precios</Link></li>
               </ul>
             </div>
             <div>

@@ -35,6 +35,15 @@ export const VARIANTS = {
     plan: 'sitio',
     waMensaje: 'Hola, vi Pagelab y quiero un sitio web para mi negocio. ¿Me ayudan a empezar?',
   },
+  precios: {
+    title: `¿Cuánto cuesta una página web en Chile? Precios 2026 | Pagelab`,
+    description: `Precios de páginas web en Chile: hacerla tú, freelancer, agencia o Pagelab. Landing ${landing} y sitio web ${sitio}, IVA incl. y sin mensualidades.`,
+    h1: '¿Cuánto cuesta una página web en Chile?',
+    layout: 'precios',
+    featured: 'landing',
+    plan: 'landing',
+    waMensaje: 'Hola, vi los precios de Pagelab y quiero saber qué plan me conviene.',
+  },
   portafolio: {
     title: `Portafolio online profesional en ${plazoLanding} | Pagelab`,
     description: `Portafolio online para profesionales independientes, listo en ${plazoLanding}. Muestra tu trabajo con dominio .cl propio. Desde ${landing} IVA incl.`,
