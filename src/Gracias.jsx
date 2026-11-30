@@ -134,24 +134,32 @@ export default function Gracias() {
           <div className="g-step">
             <div className="g-step-num">1</div>
             <div>
-              <div className="g-step-title">Completa tu brief</div>
-              <div className="g-step-desc">Nos cuentas sobre tu negocio con preguntas simples. Si no tienes textos ni fotos, no importa. Toma unos 10 minutos. Si prefieres, lo hacemos por WhatsApp o en una llamada de 15 minutos.</div>
+              <div className="g-step-title">Nos cuentas de tu negocio</div>
+              <div className="g-step-desc">Respondes unas preguntas simples, por formulario o WhatsApp. Toma unos 10 minutos y no necesitas tener textos ni fotos.</div>
             </div>
           </div>
 
           <div className="g-step">
             <div className="g-step-num">2</div>
             <div>
-              <div className="g-step-title">Escribimos y diseñamos tu web</div>
-              <div className="g-step-desc">Con tu brief listo, escribimos los textos y armamos tu web. Te confirmamos por escrito día y hora de entrega.</div>
+              <div className="g-step-title">Nosotros la hacemos</div>
+              <div className="g-step-desc">Escribimos los textos y diseñamos tu web. Al recibir tus respuestas te confirmamos día y hora de entrega.</div>
             </div>
           </div>
 
           <div className="g-step">
             <div className="g-step-num">3</div>
             <div>
-              <div className="g-step-title">Tu web terminada en un link en {plan.plazo}</div>
-              <div className="g-step-desc">La revisas en tu celular y pides los cambios incluidos. Apenas la apruebas, la publicamos.</div>
+              <div className="g-step-title">La revisas en tu celular</div>
+              <div className="g-step-desc">En {plan.plazo} te llega un link con tu web terminada. ¿Algún cambio? Lo ajustamos.</div>
+            </div>
+          </div>
+
+          <div className="g-step">
+            <div className="g-step-num">4</div>
+            <div>
+              <div className="g-step-title">Sale al aire</div>
+              <div className="g-step-desc">Apenas la apruebas, la publicamos con tu propia dirección web y en Google Maps.</div>
             </div>
           </div>
         </div>

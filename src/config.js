@@ -58,13 +58,13 @@ export const PRECIO_CAMBIOS = 29990;
 const ITEMS_COMUNES = [
   'Textos escritos por nosotros',
   'Botón de WhatsApp y formulario',
-  'Google Maps (Perfil de Empresa)',
-  'Alta en Google y SEO básico',
-  'Pixel de Meta y Google Analytics',
+  'Tu negocio en Google Maps',
+  'Preparada para aparecer en Google',
+  'Lista para medir visitas y hacer publicidad',
 ];
 const ITEMS_PROPIEDAD = [
-  'Dominio .cl a tu nombre (1er año incluido)',
-  'Hosting y SSL sin mensualidades',
+  'Tu dirección .cl a tu nombre (1er año pagado)',
+  'Sin mensualidades: alojamiento y seguridad incluidos',
   'El sitio es tuyo',
 ];
 const ITEMS_PYME = [

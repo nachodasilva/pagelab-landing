@@ -14,7 +14,7 @@ import { useReducedMotionSafe } from './lib/client';
 import { usePageMeta } from './lib/meta';
 import WhatsAppButton, { WhatsAppIcon } from './components/WhatsAppButton';
 import { FormExtras, IconEscudo } from './components/FormExtras';
-import MetodoLista from './components/MetodoLista';
+import Pasos from './components/Pasos';
 import { FAQS } from './content/faqs';
 
 const LEAD_PLAN = { [PLANES.landing.nombre]: 'landing', [PLANES.sitio.nombre]: 'sitio' };
@@ -74,11 +74,11 @@ const OFERTA = [
   { t: 'Textos escritos por nosotros.', d: 'Respondes unas preguntas simples y convertimos tus respuestas en textos que venden.' },
   { t: 'Diseño profesional, pensado para el celular.', d: 'Hasta 6 secciones, con botón de WhatsApp y formulario de contacto.' },
   { t: 'Imágenes incluidas.', d: 'Si no tienes fotos, usamos imágenes profesionales acordes a tu rubro.' },
-  { t: 'Te ponemos en Google Maps.', d: 'Creamos u optimizamos tu Perfil de Empresa para que te encuentren cerca.' },
-  { t: 'Te damos de alta en Google.', d: 'Search Console y SEO básico para que tu web aparezca en búsquedas.' },
-  { t: 'Lista para hacer publicidad.', d: 'Pixel de Meta y Google Analytics configurados desde el día uno.' },
+  { t: 'Te ponemos en Google Maps.', d: 'Creamos o mejoramos tu ficha para que te encuentren los clientes de tu zona.' },
+  { t: 'Te dejamos visible en Google.', d: 'Le avisamos a Google que tu web existe y la preparamos para que aparezca cuando te buscan.' },
+  { t: 'Lista para hacer publicidad.', d: 'Si algún día haces anuncios en Instagram, Facebook o Google, tu web ya está preparada para medir cuántos clientes te traen.' },
   { t: '30 días de cambios menores.', d: 'Si algo cambia en tu negocio, lo actualizamos sin costo.' },
-  { t: 'Dominio .cl a tu nombre, hosting y SSL sin mensualidades.', d: 'El sitio es tuyo.' },
+  { t: 'Tu propia dirección web, sin mensualidades.', d: 'Inscribimos tunegocio.cl a tu nombre y pagamos el primer año. Mantenerla en internet no tiene costo mensual. La web es tuya.' },
 ];
 
 const GARANTIAS = [
@@ -699,15 +699,16 @@ export default function PagelabLanding({ variant = 'home' }) {
         </div>
       </section>
 
-      {/* ── 4. Cómo funciona: Método LISTA ── */}
+      {/* ── 4. Cómo funciona: 4 pasos ── */}
       <section className="section section-alt" id="como-funciona">
         <div className="container">
           <div className="section-header">
             <div className="section-eyebrow">Cómo funciona</div>
-            <h2 className="section-headline">El Método LISTA</h2>
-            <p className="section-sub">Somos rápidos porque tenemos un método, no porque hagamos menos.</p>
+            <h2 className="section-headline">Así de simple</h2>
+            <p className="section-sub">De tu idea a tu web en línea en 72 horas. Tú respondes unas preguntas; del resto nos encargamos nosotros.</p>
           </div>
-          <MetodoLista />
+          <Pasos />
+          <p className="pasos-nota"><strong>Si la apruebas a la primera, tu web puede estar en línea en 72 horas.</strong> Desde ahí, el ritmo lo pones tú.</p>
         </div>
       </section>
 
