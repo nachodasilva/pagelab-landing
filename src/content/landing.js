@@ -6,6 +6,7 @@ import imgKivo from '../assets/Kivo.webp';
 import imgFloresta from '../assets/Floresta la ermita.webp';
 import imgAcerca from '../assets/Acerca Consultores.webp';
 import imgConecta from '../assets/Conecta Franquicias.webp';
+import imgContigo from '../assets/Contigo Pan y Cebolla.webp';
 // Imagen del hero: reemplaza este archivo (o cambia la ruta) por la imagen final.
 import imgHero from '../assets/hero-celular.webp'; // recorte optimizado de hero.png
 
@@ -51,7 +52,7 @@ export const landing = {
     { nombre: 'KIVO', rubro: 'Marketing digital', descripcion: 'Plataforma de gestión de Google Ads con IA. Landing enfocada en conversión.', url: 'https://kivo.cl', imagen: imgKivo, etiqueta: 'Proyecto propio' },
     { nombre: 'Floresta La Ermita', rubro: 'Eventos y turismo', descripcion: 'Centro de eventos en la cordillera. Diseño elegante con galería y cotización.', url: '', imagen: imgFloresta },
     { nombre: 'Acerca Consultores', rubro: 'Consultoría', descripcion: 'Cotización online para consultoría empresarial.', url: 'https://acercaconsultores.cl', imagen: imgAcerca },
-    { nombre: 'Contigo Pan y Cebolla', rubro: 'Gastronomía', descripcion: 'Emprendimiento gastronómico. Menú digital y reservas online.', url: 'https://www.contigopanycebolla.cl', imagen: '' },
+    { nombre: 'Contigo Pan y Cebolla', rubro: 'Gastronomía', descripcion: 'Emprendimiento gastronómico. Menú digital y reservas online.', url: 'https://www.contigopanycebolla.cl', imagen: imgContigo },
     { nombre: 'Conecta Franquicias', rubro: 'Negocios', descripcion: 'Marketplace de franquicias con buscador y sistema de matching.', url: 'https://conectafranquicias.cl', imagen: imgConecta },
   ],
 };

@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import heroImg from './assets/hero.jpg';
-import heroBg from './assets/hero-bg.webp';
 import {
   PLANES, FORMSUBMIT_AJAX_URL, CUOTAS_SIN_INTERES, RAZON_SOCIAL, RUT_EMPRESA, COMUNA,
   DOMINIO_RENOVACION_APROX, PRECIO_CAMBIOS, PRECIO_LANDING, formatCLP, textoCuotas,
@@ -76,7 +75,6 @@ const OFERTA = [
   { t: 'Te ponemos en Google Maps.', d: 'Creamos u optimizamos tu Perfil de Empresa para que te encuentren cerca.' },
   { t: 'Te damos de alta en Google.', d: 'Search Console y SEO básico para que tu web aparezca en búsquedas.' },
   { t: 'Lista para hacer publicidad.', d: 'Pixel de Meta y Google Analytics configurados desde el día uno.' },
-  { t: 'Kit de lanzamiento.', d: 'Un post, una historia y un mensaje de WhatsApp listos para anunciar tu web.' },
   { t: '30 días de cambios menores.', d: 'Si algo cambia en tu negocio, lo actualizamos sin costo.' },
   { t: 'Dominio .cl a tu nombre, hosting y SSL sin mensualidades.', d: 'El sitio es tuyo.' },
 ];
@@ -234,7 +232,7 @@ export default function PagelabLanding({ variant = 'home' }) {
         .btn-secondary:hover { border-color: var(--noir); background: var(--bg-light); }
 
         /* ── Hero ── */
-        .hero { padding: 6rem 0 5.5rem; background-color: var(--white); background-size: cover; background-position: center; overflow: hidden; }
+        .hero { padding: 6rem 0 5.5rem; background-color: var(--white); overflow: hidden; }
         .hero-layout { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 4rem; align-items: center; max-width: 1100px; margin: 0 auto; }
         .hero-content { text-align: left; }
         .hero-hook {
@@ -275,14 +273,10 @@ export default function PagelabLanding({ variant = 'home' }) {
         .phone--sm { width: 190px; border-width: 8px; border-radius: 32px; }
         .hero-layout--img { grid-template-columns: 1.3fr 0.7fr; gap: 3rem; }
         .hero-visual--img { position: relative; align-items: center; margin: -2rem 0 -2.5rem; }
-        .hero-visual--img::before {
-          content: ''; position: absolute; left: 50%; top: 52%; width: 120%; aspect-ratio: 1; transform: translate(-50%, -50%);
-          background: radial-gradient(closest-side, rgba(18,18,18,0.10), transparent); z-index: 0; pointer-events: none;
-        }
         .hero-visual--img img {
           position: relative; z-index: 1; display: block; width: auto; height: auto;
           max-height: min(600px, 74vh); max-width: 100%; aspect-ratio: 688 / 1536;
-          filter: drop-shadow(0 30px 40px rgba(0,0,0,0.22)) drop-shadow(0 8px 12px rgba(0,0,0,0.12));
+          filter: drop-shadow(0 18px 18px rgba(0,0,0,0.16)) drop-shadow(0 4px 6px rgba(0,0,0,0.10));
         }
         .ba-item { display: flex; flex-direction: column; align-items: center; gap: 0.625rem; }
         .ba-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--fog); }
@@ -504,7 +498,7 @@ export default function PagelabLanding({ variant = 'home' }) {
         }
         @media (max-width: 768px) {
           .hero-visual--img img { max-height: 420px; }
-          .hero { padding: 3rem 0 3rem; background-size: 100% 100%; }
+          .hero { padding: 3rem 0 3rem; }
           .hero-hook { font-size: 0.8125rem; }
           .hero-checks { flex-direction: column; align-items: center; }
           .section { padding: 3.5rem 0; }
@@ -553,7 +547,7 @@ export default function PagelabLanding({ variant = 'home' }) {
       </header>
 
       {/* ── 1. Hero ── */}
-      <section className="hero" ref={heroRef} style={{ backgroundImage: `url(${heroBg})` }}>
+      <section className="hero" ref={heroRef}>
         <div className="container">
           <div className={`hero-layout${landing.heroImagen ? ' hero-layout--img' : ''}`}>
             <div className="hero-content">
@@ -562,7 +556,7 @@ export default function PagelabLanding({ variant = 'home' }) {
               <h1 className="hero-headline">{h1}</h1>
 
               <p className="hero-sub">
-                Respondes un brief guiado de 10 minutos (o lo conversamos por teléfono). Escribimos los textos, la diseñamos y te la mostramos en un link. Apenas la apruebas, queda publicada con tu dominio y en Google Maps.
+                Respondes un brief guiado de 10 minutos. Escribimos los textos, la diseñamos y te la mostramos en un link. Apenas la apruebas, queda publicada con tu dominio y en Google Maps.
               </p>
 
               <ul className="hero-checks">

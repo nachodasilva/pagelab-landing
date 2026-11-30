@@ -44,19 +44,31 @@ export const DOMINIO_RENOVACION_APROX = 10000;
 // mantención mensual, tiene este valor (IVA incluido).
 export const PRECIO_CAMBIOS = 29990;
 
-// Lo que incluye Web Pyme 72h (Sitio Pyme incluye todo esto + lo suyo).
-const ITEMS_PYME = [
+// Features de cada plan. Son productos distintos: cada uno lista todo lo suyo,
+// en el mismo orden, para que las tarjetas se puedan comparar fila a fila.
+const ITEMS_COMUNES = [
   'Textos escritos por nosotros',
-  '1 página, hasta 6 secciones',
   'Botón de WhatsApp y formulario',
   'Google Maps (Perfil de Empresa)',
   'Alta en Google y SEO básico',
   'Pixel de Meta y Google Analytics',
-  'Kit de lanzamiento',
-  '1 ronda de cambios + 30 días de cambios menores',
+];
+const ITEMS_PROPIEDAD = [
   'Dominio .cl a tu nombre (1er año incluido)',
   'Hosting y SSL sin mensualidades',
   'El sitio es tuyo',
+];
+const ITEMS_PYME = [
+  '1 página, hasta 6 secciones',
+  ...ITEMS_COMUNES,
+  '1 ronda de cambios + 30 días de cambios menores',
+  ...ITEMS_PROPIEDAD,
+];
+const ITEMS_SITIO = [
+  'Hasta 5 páginas',
+  ...ITEMS_COMUNES,
+  '2 rondas de cambios + 30 días de cambios menores',
+  ...ITEMS_PROPIEDAD,
 ];
 
 export const PLANES = {
@@ -84,7 +96,7 @@ export const PLANES = {
     listo: 'Terminado en 5 días hábiles desde que completas tu brief',
     garantia: 'Tu sitio terminado en 5 días hábiles o te devolvemos el 100%',
     garantiaTarjeta: 'Terminado en 5 días hábiles o te devolvemos el 100%',
-    items: ['Todo lo de Web Pyme 72h', 'Hasta 5 páginas', '2 rondas de cambios'],
+    items: ITEMS_SITIO,
   },
 };
 
