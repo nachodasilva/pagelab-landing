@@ -19,6 +19,7 @@ export const COMUNA = 'Providencia, Santiago';
 //   'https://maps.google.com/?cid=...',  (Perfil de Empresa en Google)
 export const PERFILES_SOCIALES = [
   'https://www.instagram.com/pagelab_cl',
+  'https://www.google.com/search?kgmid=/g/11z_fdk4dl', // Perfil de Empresa en Google
 ];
 
 // ── Formularios (FormSubmit) ────────────────────────────────────────────────
