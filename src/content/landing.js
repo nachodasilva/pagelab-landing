@@ -37,10 +37,10 @@ export const landing = {
   // { nombre, negocio, rubro, texto, foto?, url?, verificado: boolean }
   // Solo se muestran los que tienen verificado: true.
   testimonios: [
-    { nombre: 'Nicolás Chocaír', negocio: 'Acerca Consultores', rubro: 'Consultoría', texto: 'Después de gastar $1.5M en una agencia que nunca entregó, Pagelab me hizo la página en 3 días. Funciona, se ve bien, y no tuve que perseguir a nadie.', foto: '', url: '', verificado: true },
+    { nombre: 'Nicolás Chocaír', negocio: 'Acerca Consultores', rubro: 'Consultoría', texto: 'Después de gastar $1.5M en una agencia que nunca entregó, Pagelab me hizo la página en 72 horas. Funciona, se ve bien, y no tuve que perseguir a nadie.', foto: '', url: '', verificado: true },
     { nombre: 'Nicolás Rodríguez', negocio: 'Contigo Pan y Cebolla', rubro: 'Gastronomía', texto: 'Llevaba 3 semanas peleando con Wix. Les pagué un viernes, el martes ya estaba publicado. La única vez que algo salió como prometieron.', foto: '', url: '', verificado: true },
-    { nombre: 'Bruno Calderón', negocio: 'KIVO', rubro: 'Marketing digital', texto: 'Necesitaba una página para una campaña urgente. Todos me dijeron imposible. Pagelab lo hizo en 3 días. Salvaron mi lanzamiento.', foto: '', url: '', verificado: true },
-    { nombre: 'Sebastián Ortíz', negocio: 'Conecta Franquicias', rubro: 'Negocios', texto: 'Proceso súper simple. Llené el formulario, me respondieron en 1 hora, y 3 días después tenía mi sitio listo. Exactamente lo que prometieron.', foto: '', url: '', verificado: true },
+    { nombre: 'Bruno Calderón', negocio: 'KIVO', rubro: 'Marketing digital', texto: 'Necesitaba una página para una campaña urgente. Todos me dijeron imposible. Pagelab lo hizo en 72 horas. Salvaron mi lanzamiento.', foto: '', url: '', verificado: true },
+    { nombre: 'Sebastián Ortíz', negocio: 'Conecta Franquicias', rubro: 'Negocios', texto: 'Proceso súper simple. Llené el formulario, me respondieron en 1 hora, y 72 horas después tenía mi sitio listo. Exactamente lo que prometieron.', foto: '', url: '', verificado: true },
     { nombre: 'Rodrigo Silva', negocio: 'Chef & Emprendedor', rubro: 'Gastronomía', texto: 'Sin jerga técnica, sin reuniones. Me explicaron todo en simple y entregaron exactamente lo que necesitaba a tiempo.', foto: '', url: '', verificado: true },
   ],
 
